@@ -19,7 +19,7 @@ proposed change is kept only if it survives measurement.
 
 The headline number is tool-selection accuracy on a held-out task set, before
 and after optimization. If that number does not move, the project's finding is
-that this approach does not work — which is a result, and it gets reported as
+that this approach does not work, which is a result, and it gets reported as
 one.
 
 ## The reference target
@@ -38,7 +38,7 @@ test subject, a **codebase intelligence** server over a Git repository:
 | `search_commits` | Commit history by message, author, or path |
 | `blame_range` | Who last changed a line range, and in which commit |
 
-Seven tools with genuinely overlapping purposes — `search_code`, `find_symbol`,
+Seven tools with genuinely overlapping purposes: `search_code`, `find_symbol`,
 and `find_references` are all "find where a thing is", which is exactly the
 ambiguity that makes tool selection hard and therefore worth optimizing.
 
@@ -53,13 +53,13 @@ selected for tasks it cannot serve has a description that overclaims; a tool
 that is passed over for tasks it handles well has one that underclaims. Both are
 rewritten, re-benchmarked, and kept only on improvement.
 
-**Schema tightening.** Parameters that models consistently malform — free-text
+**Schema tightening.** Parameters that models consistently malform (free-text
 where an enum belongs, an ambiguous date format, a path that should be
-repo-relative — get constrained so the mistake becomes unrepresentable rather
+repo-relative) get constrained so the mistake becomes unrepresentable rather
 than merely discouraged.
 
-**Macro synthesis.** When telemetry shows a call chain recurring — `find_symbol`
-→ `read_file` → `find_references`, over and over — a single composite tool is
+**Macro synthesis.** When telemetry shows a call chain recurring (`find_symbol`
+→ `read_file` → `find_references`, over and over), a single composite tool is
 proposed for it. Fewer round trips, less context consumed, fewer chances to pick
 wrong.
 
